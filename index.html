@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>WarmFuture · Klaar voor de overstap van gas, binnen 24 uur</title>
-  <meta name="description" content="WarmFuture begeleidt Gentse gezinnen bij de overstap van gas. We maken je transitieplan, bereiden je woning voor en ondersteunen je huidige installatie, zodat je binnen 24 uur kunt overschakelen wanneer het moet." />
-  <meta property="og:title" content="WarmFuture · Klaar voor de overstap van gas" />
+  <title>Warm Future · Vandaag je ketel onderhouden, morgen klaar voor de overstap</title>
+  <meta name="description" content="Warm Future neemt je verplichte ketelonderhoud over en bereidt je overstap van gas voor: een plan op maat met een eerlijke rekening. Gaat je ketel stuk, dan schakel je binnen 24 uur over. Nu in Gent." />
+  <meta property="og:title" content="Warm Future · Klaar voor de overstap van gas" />
   <meta property="og:description" content="Gaat je ketel stuk? Dan schakel je binnen 24 uur over, zonder paniek. Transitieplan, voorbereiding en ondersteuning in Gent." />
   <meta property="og:locale" content="nl_BE" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -88,6 +88,7 @@
     .nav-links { display: flex; gap: 32px; align-items: center; }
     .nav-links a { text-decoration: none; font-weight: 500; color: var(--muted); font-size: .95rem; }
     .nav-links a:hover { color: var(--ink); }
+    .nav-links a.btn-primary, .nav-links a.btn-primary:hover { color: #fff; }
     .nav .btn { padding: 11px 20px; font-size: .92rem; }
     @media (max-width: 860px) { .nav-links a:not(.btn) { display: none; } }
 
@@ -125,7 +126,7 @@
     }
     .hero-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
     .hero-card-top strong { font-size: 1.02rem; }
-    .badge { font-size: .76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--green-100); color: var(--green-700); }
+    .badge { white-space: nowrap; font-size: .76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--green-100); color: var(--green-700); }
     .alert {
       display: flex; gap: 14px; align-items: flex-start;
       background: var(--warm-100); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px;
@@ -295,22 +296,58 @@
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
-  </style>
+  
+    /* Stats band */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
+    @media (max-width: 860px) { .stats { grid-template-columns: 1fr; } }
+    .stat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius); padding: 24px 28px; }
+    .stat b { display: block; font-size: 2.4rem; line-height: 1.1; font-weight: 800; color: #fff; letter-spacing: -.03em; }
+    .stat span { color: #a9c2ba; font-size: .95rem; }
+    .src { margin-top: 14px; font-size: .78rem; color: #7f9a92; }
+
+    /* Open sum visual */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    @media (max-width: 960px) { .split { grid-template-columns: 1fr; gap: 40px; } }
+    .sum-card { background: var(--white); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow-lg); }
+    .sum-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    .sum-head small { color: var(--muted); font-size: .82rem; }
+    .sum-row { display: grid; grid-template-columns: 1fr auto auto; gap: 18px; padding: 14px 0; border-top: 1px solid var(--line); align-items: center; font-size: .95rem; }
+    .sum-row.th { border-top: 0; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: 0; }
+    .sum-row .a, .sum-row .b { width: 120px; text-align: right; font-weight: 600; }
+    .sum-row .b { color: var(--green-700); }
+    .sum-row.total { font-weight: 800; }
+    .bar { height: 10px; border-radius: 99px; background: var(--green-50); overflow: hidden; margin-top: 6px; }
+    .bar i { display: block; height: 100%; border-radius: 99px; }
+    .breakeven { margin-top: 18px; display: flex; gap: 14px; align-items: center; background: var(--green-50); border-radius: 14px; padding: 14px 16px; font-size: .93rem; }
+    .breakeven b { color: var(--green-800); }
+    .demo-note { margin-top: 12px; font-size: .78rem; color: var(--muted); text-align: center; }
+    .bullets { list-style: none; padding: 0; margin: 24px 0 0; }
+    .bullets li { display: flex; gap: 14px; padding: 10px 0; }
+    .bullets li svg { flex: none; margin-top: 3px; }
+    .bullets b { display: block; }
+    .bullets span { color: var(--muted); font-size: .96rem; }
+
+    /* Credit band */
+    .credit { display: flex; gap: 20px; align-items: center; background: var(--warm-100); border-radius: 18px; padding: 22px 26px; margin-top: 28px; }
+    .credit .ic { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--warm-500); display: grid; place-items: center; }
+    .credit p { margin: 0; color: #6b2c0f; }
+    .credit b { color: #4f1f08; }
+</style>
 </head>
 <body>
 
   <!-- ============ HEADER ============ -->
   <header class="site" id="top">
     <div class="container nav">
-      <a href="#top" class="logo" aria-label="WarmFuture, naar boven">
+      <a href="#top" class="logo" aria-label="Warm Future, naar boven">
         <span class="logo-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20c-2.6 0-4.3-1.8-4.3-4 0-2.6 2.6-3.6 3-6.5 2 1.2 5.6 3.6 5.6 6.5 0 2.2-1.7 4-4.3 4Z" fill="#f0703a"/></svg>
         </span>
-        WarmFuture
+        Warm Future
       </a>
       <nav class="nav-links" aria-label="Hoofdmenu">
         <a href="#hoe">Hoe het werkt</a>
-        <a href="#belofte">Onze belofte</a>
+        <a href="#rekening">De open rekening</a>
         <a href="#faq">Vragen</a>
         <a href="#contact" class="btn btn-primary">Vraag info aan</a>
       </nav>
@@ -328,10 +365,11 @@
             </span>
             Nu van start in Gent
           </div>
-          <h1>Gaat je ketel stuk? <span class="accent">Binnen 24 uur</span> schakel je over. Zonder paniek.</h1>
+          <h1>Vandaag onderhouden we je gasketel. <span class="accent">Morgen</span> ben je klaar voor de overstap.</h1>
           <p class="lead">
-            We begeleiden je stap voor stap weg van aardgas. We maken je transitieplan, bereiden je woning nu al voor
-            en ondersteunen je huidige installatie. Overstappen hoeft niet meteen. Maar als het moet, ben je klaar.
+            Warm Future neemt je verplichte ketelonderhoud over en bereidt intussen je overstap van gas voor:
+            een plan op maat van jouw woning, met een eerlijke rekening. Begeeft je ketel het? Dan liggen plan en prijs klaar
+            en schakel je <strong>binnen 24 uur</strong> over. Zonder paniek, en zonder opnieuw vast te zitten aan gas.
           </p>
           <div class="hero-ctas">
             <a href="#contact" class="btn btn-primary">
@@ -342,35 +380,35 @@
           </div>
           <div class="trust-row">
             <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen verplichting om nu over te stappen</span>
-            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Persoonlijk plan voor jouw woning</span>
-            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lokaal team in Gent</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen verkooppraatje, wel cijfers voor jouw huis</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Eén vast aanspreekpunt</span>
           </div>
         </div>
 
         <!-- Visual: what happens when the boiler fails -->
-        <div class="hero-card" aria-label="Voorbeeld: zo verloopt een overstap met WarmFuture">
+        <div class="hero-card" aria-label="Voorbeeld: zo verloopt een panne met Warm Future">
           <div class="hero-card-top">
-            <strong>Woning Familie V., Gentbrugge</strong>
-            <span class="badge">Voorbereid ✓</span>
+            <strong>Voorbeeld: rijwoning in Gentbrugge</strong>
+            <span class="badge">Overstap voorbereid ✓</span>
           </div>
           <div class="alert">
             <div class="alert-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="#fff" stroke-width="2"/></svg>
             </div>
-            <p><b>Dinsdag 07:12, ketel in storing</b>Buiten is het 2°C. Geen warm water, geen verwarming.</p>
+            <p><b>Dinsdag 07:12, ketel in storing</b>Buiten is het 2°C. Geen verwarming, geen warm water.</p>
           </div>
           <ol class="timeline">
             <li class="done">
               <span class="tl-dot">1</span>
-              <div><div class="tl-time">07:20</div><div class="tl-text">Eén telefoontje naar WarmFuture</div></div>
+              <div><div class="tl-time">07:20</div><div class="tl-text">Eén telefoontje naar je vaste contact</div></div>
             </li>
             <li class="done">
               <span class="tl-dot">2</span>
-              <div><div class="tl-time">Ochtend</div><div class="tl-text">Plan en materiaal liggen al klaar</div></div>
+              <div><div class="tl-time">Ochtend</div><div class="tl-text">Plan en afgesproken prijs liggen al klaar</div></div>
             </li>
             <li class="done">
               <span class="tl-dot">3</span>
-              <div><div class="tl-time">Middag</div><div class="tl-text">Installatie op de voorbereide aansluitingen</div></div>
+              <div><div class="tl-time">Middag</div><div class="tl-text">Erkende installateur aan de slag</div></div>
             </li>
             <li class="final">
               <span class="tl-dot">✓</span>
@@ -379,7 +417,7 @@
           </ol>
           <div class="hero-card-foot">
             <span class="temp">21°C</span>
-            <span>Geen noodaankoop van een nieuwe gasketel, geen weken in de kou.</span>
+            <span>Geen gasketel onder druk, geen 15 tot 20 jaar extra aan gas vast.</span>
           </div>
         </div>
       </div>
@@ -390,28 +428,33 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="eyebrow">Het probleem</div>
-          <h2>Iedereen weet dat gas eruit gaat. Bijna niemand is er klaar voor.</h2>
-          <p class="lead">De meeste gezinnen stappen pas over als hun ketel het begeeft, meestal midden in de winter. Dan beslis je onder druk, en dat kost geld en comfort.</p>
+          <h2>Gas gaat eruit. Maar niemand weet wanneer.</h2>
+          <p class="lead">Er is geen einddatum voor gas in bestaande woningen. Dus wachten we tot de ketel stuk gaat. En dan heb je een paar koude dagen om een beslissing van twintig jaar te nemen.</p>
         </div>
         <div class="pain-grid">
           <div class="pain reveal">
             <div class="num">01</div>
-            <h3>Panne = paniek</h3>
-            <p>Een warmtepomp plaats je niet zomaar op een dag. Zonder voorbereiding zit je dagen tot weken zonder verwarming of warm water.</p>
+            <h3>Panne = gas voor gas</h3>
+            <p>Bij een panne plaatst de technieker gewoon weer een gasketel. Alternatieven komen niet eens ter sprake. Je zit opnieuw 15 tot 20 jaar vast aan gas.</p>
           </div>
           <div class="pain reveal">
             <div class="num">02</div>
-            <h3>Toch weer een gasketel</h3>
-            <p>Uit nood kiezen veel mensen opnieuw voor gas. Dan zit je weer vijftien jaar vast aan een energiebron die alleen maar duurder wordt.</p>
+            <h3>“Dat kan niet in mijn huis”</h3>
+            <p>“Je moet diep boren.” “Dat kost €40.000.” “Niet in een Gentse rijwoning.” Wat de overstap tegenhoudt, zijn vaak overtuigingen die nooit voor jouw woning zijn nagerekend.</p>
           </div>
           <div class="pain reveal">
             <div class="num">03</div>
-            <h3>Door de bomen het bos niet meer zien</h3>
-            <p>Warmtepomp, hybride, isolatie, premies, vermogen, elektriciteit… Waar begin je? En wie geeft eerlijk advies, zonder je meteen iets te verkopen?</p>
+            <h3>Elk cijfer voelt gekleurd</h3>
+            <p>Installateurs spreken elkaar tegen, verkopers duwen hun eigen product en premies veranderen elk jaar. Wie geeft je een eerlijk antwoord voor jouw huis?</p>
           </div>
         </div>
+        <div class="stats">
+          <div class="stat reveal"><b>~70%</b><span>van de Vlaamse woningen is klaar voor een warmtepomp</span></div>
+          <div class="stat reveal"><b>~2,5%</b><span>heeft er vandaag effectief een</span></div>
+          <div class="stat reveal"><b>2028</b><span>Europa legt een CO₂-prijs op brandstof voor verwarming (ETS2)</span></div>
+        </div>
         <div class="problem-quote reveal">
-          “De vraag is niet óf je overstapt, maar of je dat op jouw moment doet of op het moment dat je ketel kiest.”
+          “De vraag is niet óf je overstapt, maar of je dat doet op jouw moment, of op het moment dat je ketel kiest.”
         </div>
       </div>
     </section>
@@ -421,49 +464,53 @@
       <div class="container">
         <div class="section-head center reveal">
           <div class="eyebrow">Zo werkt het</div>
-          <h2>Wij regelen de overstap. Jij kiest het moment.</h2>
-          <p class="lead center">Drie stappen die je rust geven, vandaag al. Je hoeft je huidige installatie niet te vervangen zolang ze goed werkt.</p>
+          <h2>Van ketelonderhoud tot overstap: één partner</h2>
+          <p class="lead center">Je ketel moet toch om de twee jaar onderhouden worden. Wij maken van dat bezoek het startpunt van je overstap. Zolang je ketel goed werkt, blijft hij gewoon draaien.</p>
         </div>
         <div class="steps">
           <article class="step reveal">
             <div class="step-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#17554a" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#17554a" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.8 1.8 0 1 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.2-.2-2.3 2.6-2.6Z" stroke="#17554a" stroke-width="1.8" stroke-linejoin="round"/></svg>
             </div>
-            <div class="step-label">Stap 1</div>
-            <h3>Je persoonlijk transitieplan</h3>
-            <p>We bekijken je woning bij jou thuis en maken een helder plan op maat.</p>
+            <div class="step-label">Stap 1 · Vandaag</div>
+            <h3>We onderhouden je ketel</h3>
+            <p>We nemen het wettelijk verplichte onderhoud van je gasketel over, en doen meteen meer.</p>
             <ul>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Welk systeem past bij jouw woning</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Wat het kost en wat het oplevert</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Een realistische timing, zonder druk</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Erkend onderhoud en attest</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Lichte energie-audit bij elk bezoek</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Snelle winst: bv. je aanvoertemperatuur van 70 naar 55°C bespaart tot ~13% op je verwarmingsgas</li>
             </ul>
           </article>
           <article class="step reveal">
             <div class="step-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.8 1.8 0 1 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.2-.2-2.3 2.6-2.6Z" stroke="#17554a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#17554a" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#17554a" stroke-width="1.8" stroke-linecap="round"/></svg>
             </div>
-            <div class="step-label">Stap 2</div>
-            <h3>Alles voorbereid</h3>
-            <p>We doen nu al het voorbereidende werk, zodat de echte overstap snel gaat.</p>
+            <div class="step-label">Stap 2 · Voorbereiden</div>
+            <h3>Je persoonlijk overstapplan</h3>
+            <p>Een plan voor jouw woning, niet voor een gemiddeld huis. Met cijfers die je zelf kunt nagaan.</p>
             <ul>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Aansluitingen en leidingen klaargezet</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Elektrische capaciteit nagekeken</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Toestel en plaats vooraf bepaald</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Wat er moet gebeuren, en in welke volgorde</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Gas en alternatief naast elkaar, met de volledige rekening</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vanaf welk jaar de overstap zichzelf terugbetaalt</li>
             </ul>
           </article>
           <article class="step reveal">
             <div class="step-icon" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" stroke="#17554a" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.3 2.3 4.2-4.6" stroke="#17554a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </div>
-            <div class="step-label">Stap 3</div>
-            <h3>Ondersteuning tot de overstap</h3>
-            <p>Je huidige ketel blijft gewoon draaien. Wij volgen hem op tot het moment daar is.</p>
+            <div class="step-label">Stap 3 · Overstappen</div>
+            <h3>Klaar wanneer jij het bent</h3>
+            <p>Jij kiest het moment. Of je ketel kiest het voor jou, en dan zijn we er snel.</p>
             <ul>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Opvolging van je huidige installatie</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eén vast aanspreekpunt</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Overstappen wanneer jij wilt, of moet</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Plan en afgesproken prijs liggen klaar</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bij een panne: binnen 24 uur overgeschakeld</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Wij regelen installateurs, premies en papierwerk</li>
             </ul>
           </article>
+        </div>
+        <div class="credit reveal">
+          <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="13" rx="2" stroke="#fff" stroke-width="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8Zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+          <p><b>Overstapkrediet:</b> wat je bij ons betaalt voor onderhoud, bouw je op als korting op je toekomstige overstap. Hoe langer je klant bent, hoe goedkoper je overstapt.</p>
         </div>
       </div>
     </section>
@@ -475,44 +522,79 @@
           <div class="big24" aria-hidden="true"><div><b>24u</b><small>van panne tot warm</small></div></div>
           <div>
             <div class="eyebrow" style="color:#f7a47d">Onze belofte</div>
-            <h2>Als je ketel stopt, ben je binnen 24 uur over.</h2>
-            <p>Omdat alles vooraf gepland en voorbereid is, kunnen we snel schakelen. Bij een panne, of gewoon wanneer jij beslist dat het tijd is.</p>
+            <h2>Gaat je ketel stuk? Binnen 24 uur ben je over.</h2>
+            <p>Omdat plan, toestel en prijs vooraf zijn afgesproken, hoef je op de dag zelf niets meer te beslissen. Geen gas voor gas onder druk, geen weken in de kou.</p>
           </div>
           <a href="#contact" class="btn btn-primary">Ik wil klaar zijn</a>
         </div>
       </div>
     </section>
 
+    <!-- ============ OPEN SUM ============ -->
+    <section id="rekening">
+      <div class="container split">
+        <div class="reveal">
+          <div class="eyebrow">De open rekening</div>
+          <h2>Geen verkooppraatje. Gewoon de rekening, voor jouw huis.</h2>
+          <p class="lead">Je stapt pas over als het voor jou klopt. Daarom leggen we beide scenario's naast elkaar: gas houden of overstappen. Met de echte cijfers van jouw woning, niet met gemiddelden.</p>
+          <ul class="bullets">
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Cijfers die je zelf kunt nagaan</b><span>Op basis van je eigen verbruik en je eigen woning.</span></div></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Ook als het antwoord “nog niet” is</b><span>Dan krijg je een route: wat eerst moet gebeuren om wél klaar te zijn.</span></div></li>
+            <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Jij beslist</b><span>Wij duwen geen product. Erkende partners voeren uit, wij volgen alles op.</span></div></li>
+          </ul>
+        </div>
+        <div class="sum-card reveal" aria-label="Voorbeeld van een open rekening">
+          <div class="sum-head">
+            <strong>Jouw rekening over 15 jaar</strong>
+            <small>Illustratief voorbeeld</small>
+          </div>
+          <div class="sum-row th"><span></span><span class="a">Gas houden</span><span class="b">Overstappen</span></div>
+          <div class="sum-row"><span>Investering na premies</span><span class="a">€ ●●●●</span><span class="b">€ ●●●●</span></div>
+          <div class="sum-row"><span>Energiekost per jaar</span><span class="a">€ ●●●●</span><span class="b">€ ●●●●</span></div>
+          <div class="sum-row"><span>Onderhoud</span><span class="a">€ ●●●</span><span class="b">€ ●●●</span></div>
+          <div class="sum-row total">
+            <span>Totale kost<div class="bar"><i style="width:100%;background:#e7b9a3"></i></div><div class="bar"><i style="width:78%;background:#1f6f60"></i></div></span>
+            <span class="a">€ ●●●●●</span><span class="b">€ ●●●●●</span>
+          </div>
+          <div class="breakeven">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18 10 12l4 4 6-8" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Terugverdiend vanaf <b>jaar ●</b>. Pas daarna adviseren we de overstap.</span>
+          </div>
+          <div class="demo-note">Jouw cijfers berekenen we na het eerste bezoek.</div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ COMPARISON ============ -->
-    <section>
+    <section style="padding-top:0">
       <div class="container">
         <div class="section-head center reveal">
           <div class="eyebrow">Het verschil</div>
-          <h2>Dezelfde panne, twee heel andere winters</h2>
+          <h2>Een gewoon onderhoudscontract houdt je aan het gas</h2>
         </div>
         <div class="compare">
           <div class="compare-card bad reveal">
             <h3>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f6dfd5"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7" stroke="#b5532a" stroke-width="2.2" stroke-linecap="round"/></svg>
-              Zonder voorbereiding
+              Klassiek onderhoud
             </h3>
             <ul>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Rondbellen naar installateurs, wachtlijsten van weken</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Dagen zonder verwarming of warm water</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Houdt je gasketel draaiende, meer niet</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Bij een panne: een nieuwe gasketel</li>
               <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Beslissen onder druk, zonder vergelijken</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Vaak toch weer een nieuwe gasketel</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Elke vraag over de toekomst: zoek het zelf maar uit</li>
             </ul>
           </div>
           <div class="compare-card good reveal">
             <h3>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Met WarmFuture
+              Warm Future
             </h3>
             <ul>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eén telefoontje, wij nemen het over</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Binnen 24 uur weer warm</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>De keuze is al gemaakt, rustig en doordacht</li>
-              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Definitief van het gas af</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Onderhoud én snelle besparingen bij elk bezoek</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Bij een panne: binnen 24 uur over, plan en prijs al klaar</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Rustig beslist, op basis van jouw rekening</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eén vertrouwd contact, van ketel tot overstap en daarna</li>
             </ul>
           </div>
         </div>
@@ -533,19 +615,19 @@
             <p>Hij doet het nog, maar je weet dat het einde nadert.</p>
           </div>
           <div class="who reveal">
-            <div class="emoji" aria-hidden="true">🤔</div>
-            <h3>Je wil weg van gas</h3>
-            <p>Maar je weet niet waar te beginnen of wat het kost.</p>
+            <div class="emoji" aria-hidden="true">🧮</div>
+            <h3>De rekening moet kloppen</h3>
+            <p>Je stapt over als het voor jouw huis loont. Niet om groen te doen, wel om slim te zijn met je geld.</p>
           </div>
           <div class="who reveal">
             <div class="emoji" aria-hidden="true">🏡</div>
-            <h3>Je woont in een rijwoning</h3>
-            <p>Beperkte ruimte, oudere woning, typisch Gents. Daar hebben we oplossingen voor.</p>
+            <h3>Je woont in een oudere rijwoning</h3>
+            <p>Weinig ruimte, oudere gevel, typisch Gents. Juist daar maken we het verschil.</p>
           </div>
           <div class="who reveal">
-            <div class="emoji" aria-hidden="true">🧘</div>
-            <h3>Je wil gewoon rust</h3>
-            <p>Geen stress als het misloopt. Weten dat het geregeld is.</p>
+            <div class="emoji" aria-hidden="true">🔑</div>
+            <h3>Je renoveert of verhuurt</h3>
+            <p>Net gekocht met renovatieplicht, of verhuurder met strengere huurregels? Dan helpt een plan nu.</p>
           </div>
         </div>
       </div>
@@ -561,23 +643,27 @@
         <div class="faq-wrap">
           <details class="reveal">
             <summary>Moet ik meteen overstappen?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
-            <div class="answer"><p>Nee. Zolang je huidige installatie goed werkt, blijft ze gewoon draaien. Wij zorgen dat alles klaar staat, zodat je kunt overstappen wanneer jij dat wilt, of wanneer je ketel het begeeft.</p></div>
+            <div class="answer"><p>Nee. Zolang je ketel goed werkt, blijft hij gewoon draaien en onderhouden wij hem. Intussen zorgen we dat alles klaar staat, zodat je overstapt wanneer het voor jou klopt, of meteen wanneer je ketel het begeeft.</p></div>
           </details>
           <details class="reveal">
             <summary>Hoe kunnen jullie binnen 24 uur overschakelen?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
-            <div class="answer"><p>Omdat het meeste werk vooraf gebeurt. Het plan ligt klaar, het juiste systeem is gekozen en de aansluitingen zijn voorbereid. Op de dag zelf gaat het enkel nog om de installatie.</p></div>
+            <div class="answer"><p>Omdat het meeste werk vooraf gebeurt. Je plan ligt klaar, het juiste systeem en de prijs zijn afgesproken en de voorbereidende werken zijn gedaan. Op de dag zelf gaat het enkel nog om de installatie, door een erkende partner.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>Is een warmtepomp wel mogelijk in mijn rijwoning?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Vaker dan je denkt: zo'n 70% van de Vlaamse woningen is klaar voor een warmtepomp. Of het voor jouw huis klopt, zoeken we uit in je overstapplan. Is het antwoord “nog niet”, dan krijg je een route met wat eerst moet gebeuren.</p></div>
           </details>
           <details class="reveal">
             <summary>Wat als mijn ketel morgen al stuk gaat?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
-            <div class="answer"><p>Neem contact met ons op. Ook als je nog niet voorbereid bent, bekijken we samen wat de snelste goede oplossing is, zonder dat je overhaast een nieuwe gasketel moet kopen.</p></div>
+            <div class="answer"><p>Neem contact met ons op. Ook als je nog niet voorbereid bent, zoeken we samen de snelste goede oplossing, zonder dat je overhaast weer twintig jaar aan gas vastzit.</p></div>
           </details>
           <details class="reveal">
-            <summary>Is mijn woning wel geschikt?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
-            <div class="answer"><p>Dat is precies wat we in het transitieplan uitzoeken. Ook voor oudere of minder goed geïsoleerde woningen bestaan er oplossingen, soms in stappen. We zeggen je eerlijk wat wel en niet zinvol is.</p></div>
+            <summary>Waarom zou ik er nu al mee bezig zijn?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Omdat een ketel meestal in de winter stopt, en dan heb je geen tijd om te vergelijken. Bovendien verandert de rekening: vanaf 2028 komt er een Europese CO₂-prijs op verwarmingsbrandstoffen, en een warmtepomp valt onder 6% btw, tegenover 21% voor een nieuwe gasketel.</p></div>
           </details>
           <details class="reveal">
             <summary>Wat kost het?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
-            <div class="answer"><p>Dat hangt af van je woning en je wensen. Laat je gegevens na, dan bespreken we het graag vrijblijvend met jou. In je transitieplan zie je precies wat elke stap kost en welke premies er mogelijk zijn.</p></div>
+            <div class="answer"><p>Je ketelonderhoud moet sowieso gebeuren; bij ons krijg je er een energie-audit en een overstapplan bij. Wat je betaalt voor onderhoud, bouw je op als overstapkrediet. Laat je gegevens na, dan bespreken we de formules vrijblijvend met jou.</p></div>
           </details>
           <details class="reveal">
             <summary>In welke regio zijn jullie actief?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
@@ -643,11 +729,21 @@
                 <label class="choice"><input type="radio" name="situatie" value="Ketel werkt, wil voorbereid zijn" checked /><span>Mijn ketel werkt, ik wil voorbereid zijn</span></label>
                 <label class="choice"><input type="radio" name="situatie" value="Ketel is oud of hapert" /><span>Mijn ketel is oud of hapert</span></label>
                 <label class="choice"><input type="radio" name="situatie" value="Ketel is stuk" /><span>Mijn ketel is nu stuk</span></label>
-                <label class="choice"><input type="radio" name="situatie" value="Gewoon info" /><span>Ik wil gewoon meer info</span></label>
+                <label class="choice"><input type="radio" name="situatie" value="Onderhoud nodig" /><span>Ik zoek iemand voor mijn ketelonderhoud</span></label>
               </div>
             </div>
 
             <div class="form-row">
+              <div class="field">
+                <label for="f-role">Ik ben <span class="opt">(optioneel)</span></label>
+                <select id="f-role" name="rol">
+                  <option value="">Kies…</option>
+                  <option>Eigenaar en bewoner</option>
+                  <option>Verhuurder</option>
+                  <option>Huurder</option>
+                  <option>Net gekocht / aan het renoveren</option>
+                </select>
+              </div>
               <div class="field">
                 <label for="f-home">Type woning <span class="opt">(optioneel)</span></label>
                 <select id="f-home" name="type_woning">
@@ -659,17 +755,17 @@
                   <option>Andere</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="f-age">Leeftijd ketel <span class="opt">(optioneel)</span></label>
-                <select id="f-age" name="leeftijd_ketel">
-                  <option value="">Kies…</option>
-                  <option>Minder dan 5 jaar</option>
-                  <option>5 tot 10 jaar</option>
-                  <option>10 tot 15 jaar</option>
-                  <option>Meer dan 15 jaar</option>
-                  <option>Weet ik niet</option>
-                </select>
-              </div>
+            </div>
+            <div class="field">
+              <label for="f-age">Leeftijd van je ketel <span class="opt">(optioneel)</span></label>
+              <select id="f-age" name="leeftijd_ketel">
+                <option value="">Kies…</option>
+                <option>Minder dan 5 jaar</option>
+                <option>5 tot 10 jaar</option>
+                <option>10 tot 15 jaar</option>
+                <option>Meer dan 15 jaar</option>
+                <option>Weet ik niet</option>
+              </select>
             </div>
 
             <div class="field">
@@ -679,7 +775,7 @@
 
             <label class="consent">
               <input type="checkbox" name="toestemming" value="ja" required />
-              <span>Ik ga akkoord dat WarmFuture mijn gegevens gebruikt om contact met mij op te nemen over mijn aanvraag. Meer info in onze <a href="#" >privacyverklaring</a>.</span>
+              <span>Ik ga akkoord dat Warm Future mijn gegevens gebruikt om contact met mij op te nemen over mijn aanvraag. Meer info in onze <a href="#">privacyverklaring</a>.</span>
             </label>
 
             <div class="form-foot">
@@ -709,15 +805,16 @@
         <span class="logo-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20c-2.6 0-4.3-1.8-4.3-4 0-2.6 2.6-3.6 3-6.5 2 1.2 5.6 3.6 5.6 6.5 0 2.2-1.7 4-4.3 4Z" fill="#f0703a"/></svg>
         </span>
-        WarmFuture
+        Warm Future
       </a>
       <div class="foot-links">
         <a href="#hoe">Hoe het werkt</a>
+        <a href="#rekening">De open rekening</a>
         <a href="#faq">Vragen</a>
         <a href="#contact">Contact</a>
         <a href="#">Privacy</a>
       </div>
-      <div>© <span id="year">2026</span> WarmFuture · Gent</div>
+      <div>© <span id="year">2026</span> Warm Future · Gent</div>
     </div>
   </footer>
 

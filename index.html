@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WarmFuture · Klaar voor de overstap van gas, binnen 24 uur</title>
+  <meta name="description" content="WarmFuture begeleidt Gentse gezinnen bij de overstap van gas. We maken je transitieplan, bereiden je woning voor en ondersteunen je huidige installatie, zodat je binnen 24 uur kunt overschakelen wanneer het moet." />
+  <meta property="og:title" content="WarmFuture · Klaar voor de overstap van gas" />
+  <meta property="og:description" content="Gaat je ketel stuk? Dan schakel je binnen 24 uur over, zonder paniek. Transitieplan, voorbereiding en ondersteuning in Gent." />
+  <meta property="og:locale" content="nl_BE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green-900: #0d2b26;
+      --green-800: #123d36;
+      --green-700: #17554a;
+      --green-600: #1f6f60;
+      --green-100: #e3f1ec;
+      --green-50:  #f2f8f5;
+      --warm-500:  #f0703a;
+      --warm-600:  #d95a25;
+      --warm-100:  #fdeadf;
+      --ink:       #15211f;
+      --muted:     #56645f;
+      --line:      #dde6e2;
+      --bg:        #fbfcfb;
+      --white:     #ffffff;
+      --radius:    16px;
+      --shadow:    0 1px 2px rgba(13,43,38,.06), 0 8px 24px rgba(13,43,38,.08);
+      --shadow-lg: 0 2px 4px rgba(13,43,38,.06), 0 24px 48px rgba(13,43,38,.14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; }
+    a { color: inherit; }
+    .container { width: min(1160px, 100% - 40px); margin-inline: auto; }
+    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5em; }
+    h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 800; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; }
+    h3 { font-size: 1.15rem; font-weight: 700; }
+    p { margin: 0 0 1em; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--green-600);
+      margin-bottom: 14px;
+    }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 640px; }
+    section { padding: 96px 0; }
+    .section-head { max-width: 720px; margin-bottom: 48px; }
+    .center { text-align: center; margin-inline: auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 26px; border-radius: 999px; border: 0;
+      font: inherit; font-weight: 700; font-size: 1rem; text-decoration: none;
+      cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .btn-primary { background: var(--warm-500); color: #fff; box-shadow: 0 6px 18px rgba(240,112,58,.35); }
+    .btn-primary:hover { background: var(--warm-600); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--green-800); border: 1.5px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--green-600); }
+    .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(240,112,58,.5); outline-offset: 2px;
+    }
+
+    /* Header */
+    header.site {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(251,252,251,.88); backdrop-filter: saturate(160%) blur(10px);
+      border-bottom: 1px solid transparent; transition: border-color .2s;
+    }
+    header.site.scrolled { border-bottom-color: var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; text-decoration: none; color: var(--green-900); letter-spacing: -.02em; }
+    .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--green-800); display: grid; place-items: center; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { text-decoration: none; font-weight: 500; color: var(--muted); font-size: .95rem; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav .btn { padding: 11px 20px; font-size: .92rem; }
+    @media (max-width: 860px) { .nav-links a:not(.btn) { display: none; } }
+
+    /* Hero */
+    .hero { padding: 72px 0 96px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; inset: -20% -10% auto auto; width: 720px; height: 720px;
+      background: radial-gradient(closest-side, rgba(240,112,58,.13), transparent 70%);
+      z-index: -1;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto auto -30% -15%; width: 680px; height: 680px;
+      background: radial-gradient(closest-side, rgba(31,111,96,.12), transparent 70%);
+      z-index: -1;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: center; }
+    @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 14px 6px 8px; font-size: .88rem; font-weight: 600; color: var(--green-700);
+      box-shadow: var(--shadow); margin-bottom: 22px;
+    }
+    .pill .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--green-100); display: grid; place-items: center; }
+    .hero h1 .accent { color: var(--warm-500); }
+    .hero .lead { margin-bottom: 32px; }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--muted); font-size: .93rem; font-weight: 500; }
+    .trust-row span { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* Hero card */
+    .hero-card {
+      background: var(--white); border-radius: 24px; box-shadow: var(--shadow-lg);
+      padding: 28px; border: 1px solid var(--line); position: relative;
+    }
+    .hero-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+    .hero-card-top strong { font-size: 1.02rem; }
+    .badge { font-size: .76rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--green-100); color: var(--green-700); }
+    .alert {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--warm-100); border-radius: 14px; padding: 14px 16px; margin-bottom: 20px;
+    }
+    .alert-icon { flex: none; width: 36px; height: 36px; border-radius: 10px; background: var(--warm-500); display: grid; place-items: center; }
+    .alert p { margin: 0; font-size: .92rem; color: #7a3413; }
+    .alert b { display: block; color: #5c2408; font-size: .95rem; }
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+    .timeline::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--green-100); }
+    .timeline li { display: flex; gap: 16px; padding: 10px 0; position: relative; }
+    .tl-dot { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--green-700); color: #fff; display: grid; place-items: center; font-size: .78rem; font-weight: 700; z-index: 1; }
+    .timeline li.done .tl-dot { background: var(--green-600); }
+    .timeline li.final .tl-dot { background: var(--warm-500); }
+    .tl-time { font-size: .78rem; font-weight: 700; color: var(--green-600); text-transform: uppercase; letter-spacing: .05em; }
+    .tl-text { font-size: .95rem; font-weight: 600; }
+    .hero-card-foot { margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line); display: flex; align-items: center; gap: 12px; font-size: .9rem; color: var(--muted); }
+    .temp { font-size: 1.6rem; font-weight: 800; color: var(--green-800); letter-spacing: -.02em; }
+
+    /* Problem */
+    .problem { background: var(--green-900); color: #dbe9e4; }
+    .problem h2 { color: #fff; }
+    .problem .eyebrow { color: #f7a47d; }
+    .problem .lead { color: #a9c2ba; }
+    .pain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 860px) { .pain-grid { grid-template-columns: 1fr; } }
+    .pain {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .pain .num { font-size: .8rem; font-weight: 700; color: #f7a47d; letter-spacing: .08em; margin-bottom: 12px; }
+    .pain h3 { color: #fff; }
+    .pain p { margin: 0; color: #a9c2ba; font-size: .97rem; }
+    .problem-quote {
+      margin-top: 48px; padding: 28px 32px; border-radius: var(--radius);
+      background: linear-gradient(90deg, rgba(240,112,58,.18), rgba(240,112,58,.04));
+      border-left: 4px solid var(--warm-500);
+      font-size: 1.2rem; font-weight: 600; color: #fff;
+    }
+
+    /* Solution / steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px;
+      padding: 32px; box-shadow: var(--shadow); position: relative;
+    }
+    .step-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--green-50); border: 1px solid var(--green-100); display: grid; place-items: center; margin-bottom: 22px; }
+    .step-label { font-size: .78rem; font-weight: 700; color: var(--warm-600); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .step p { color: var(--muted); }
+    .step ul { margin: 0; padding: 0; list-style: none; }
+    .step li { display: flex; gap: 10px; font-size: .95rem; padding: 5px 0; }
+    .step li svg { flex: none; margin-top: 4px; }
+
+    /* Promise band */
+    .promise { padding: 0; }
+    .promise-inner {
+      background: linear-gradient(135deg, var(--green-800), var(--green-700));
+      border-radius: 28px; padding: 56px; color: #fff;
+      display: grid; grid-template-columns: auto 1fr auto; gap: 44px; align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    @media (max-width: 960px) { .promise-inner { grid-template-columns: 1fr; padding: 40px 28px; gap: 28px; } }
+    .big24 {
+      width: 150px; height: 150px; border-radius: 50%;
+      background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.18);
+      display: grid; place-items: center; text-align: center;
+    }
+    .big24 b { display: block; font-size: 3.4rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+    .big24 small { font-size: .85rem; font-weight: 600; color: #bfe0d6; }
+    .promise h2 { color: #fff; margin-bottom: .35em; }
+    .promise p { color: #cfe5de; margin: 0; max-width: 560px; }
+
+    /* Comparison */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 860px) { .compare { grid-template-columns: 1fr; } }
+    .compare-card { border-radius: 20px; padding: 32px; border: 1px solid var(--line); background: var(--white); }
+    .compare-card.bad { background: #fbf7f5; }
+    .compare-card.good { border: 2px solid var(--green-600); box-shadow: var(--shadow); }
+    .compare-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .compare-card ul { list-style: none; margin: 0; padding: 0; }
+    .compare-card li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .98rem; }
+    .compare-card li:first-child { border-top: 0; }
+    .compare-card li svg { flex: none; margin-top: 3px; }
+    .compare-card.bad li { color: #6b5a52; }
+
+    /* Who */
+    .who-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    @media (max-width: 960px) { .who-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .who-grid { grid-template-columns: 1fr; } }
+    .who { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .who h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .who p { color: var(--muted); font-size: .93rem; margin: 0; }
+    .who .emoji { width: 40px; height: 40px; border-radius: 12px; background: var(--warm-100); display: grid; place-items: center; margin-bottom: 14px; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 820px; margin-inline: auto; }
+    details { background: var(--white); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 12px; }
+    summary {
+      list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 600; font-size: 1.02rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; border-radius: 14px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary .plus { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--green-50); display: grid; place-items: center; transition: transform .2s; }
+    details[open] summary .plus { transform: rotate(45deg); }
+    details .answer { padding: 0 24px 20px; color: var(--muted); }
+    details .answer p:last-child { margin: 0; }
+
+    /* Contact */
+    .contact { background: var(--green-50); border-top: 1px solid var(--green-100); }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 56px; align-items: start; }
+    @media (max-width: 960px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-points { list-style: none; padding: 0; margin: 28px 0 0; }
+    .contact-points li { display: flex; gap: 14px; padding: 12px 0; }
+    .contact-points .ic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--white); border: 1px solid var(--green-100); display: grid; place-items: center; }
+    .contact-points b { display: block; }
+    .contact-points span { color: var(--muted); font-size: .95rem; }
+    form.card {
+      background: var(--white); border-radius: 24px; padding: 36px; box-shadow: var(--shadow-lg); border: 1px solid var(--line);
+    }
+    @media (max-width: 560px) { form.card { padding: 24px; } }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+    label .opt { font-weight: 400; color: var(--muted); }
+    input[type=text], input[type=email], input[type=tel], select, textarea {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--ink);
+      padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff;
+      transition: border-color .15s;
+    }
+    input:hover, select:hover, textarea:hover { border-color: #c4d3cd; }
+    input:focus, select:focus, textarea:focus { border-color: var(--green-600); outline: none; }
+    textarea { min-height: 110px; resize: vertical; }
+    .choice-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .choice-group { grid-template-columns: 1fr; } }
+    .choice { position: relative; }
+    .choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+    .choice span {
+      display: block; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+      font-size: .93rem; font-weight: 500; cursor: pointer; transition: all .15s; height: 100%;
+    }
+    .choice input:checked + span { border-color: var(--green-600); background: var(--green-50); color: var(--green-800); font-weight: 600; }
+    .choice input:focus-visible + span { outline: 3px solid rgba(240,112,58,.5); outline-offset: 2px; }
+    .consent { display: flex; gap: 12px; align-items: flex-start; font-size: .88rem; color: var(--muted); margin: 6px 0 22px; }
+    .consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--green-600); flex: none; }
+    .form-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .form-foot small { color: var(--muted); }
+    .form-msg { display: none; border-radius: 12px; padding: 14px 16px; margin-top: 18px; font-size: .95rem; }
+    .form-msg.error { display: block; background: #fdecec; color: #8a1f1f; }
+    .hp { position: absolute; left: -9999px; }
+    .success { text-align: center; padding: 30px 10px; }
+    .success .check { width: 68px; height: 68px; border-radius: 50%; background: var(--green-100); display: grid; place-items: center; margin: 0 auto 20px; }
+
+    /* Footer */
+    footer { background: var(--green-900); color: #a9c2ba; padding: 48px 0; font-size: .92rem; }
+    .foot-grid { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    footer .logo { color: #fff; }
+    footer .logo-mark { background: rgba(255,255,255,.1); }
+    footer a { color: #cfe5de; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
+
+    /* Reveal */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site" id="top">
+    <div class="container nav">
+      <a href="#top" class="logo" aria-label="WarmFuture, naar boven">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20c-2.6 0-4.3-1.8-4.3-4 0-2.6 2.6-3.6 3-6.5 2 1.2 5.6 3.6 5.6 6.5 0 2.2-1.7 4-4.3 4Z" fill="#f0703a"/></svg>
+        </span>
+        WarmFuture
+      </a>
+      <nav class="nav-links" aria-label="Hoofdmenu">
+        <a href="#hoe">Hoe het werkt</a>
+        <a href="#belofte">Onze belofte</a>
+        <a href="#faq">Vragen</a>
+        <a href="#contact" class="btn btn-primary">Vraag info aan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="dot" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 2C8 2 5 5 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-4-3-7-7-7Z" fill="#1f6f60"/><circle cx="12" cy="9" r="2.5" fill="#fff"/></svg>
+            </span>
+            Nu van start in Gent
+          </div>
+          <h1>Gaat je ketel stuk? <span class="accent">Binnen 24 uur</span> schakel je over. Zonder paniek.</h1>
+          <p class="lead">
+            We begeleiden je stap voor stap weg van aardgas. We maken je transitieplan, bereiden je woning nu al voor
+            en ondersteunen je huidige installatie. Overstappen hoeft niet meteen. Maar als het moet, ben je klaar.
+          </p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">
+              Vraag vrijblijvend info aan
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#hoe" class="btn btn-ghost">Hoe werkt het?</a>
+          </div>
+          <div class="trust-row">
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Geen verplichting om nu over te stappen</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Persoonlijk plan voor jouw woning</span>
+            <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lokaal team in Gent</span>
+          </div>
+        </div>
+
+        <!-- Visual: what happens when the boiler fails -->
+        <div class="hero-card" aria-label="Voorbeeld: zo verloopt een overstap met WarmFuture">
+          <div class="hero-card-top">
+            <strong>Woning Familie V., Gentbrugge</strong>
+            <span class="badge">Voorbereid ✓</span>
+          </div>
+          <div class="alert">
+            <div class="alert-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 8v5M12 16.5v.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" stroke="#fff" stroke-width="2"/></svg>
+            </div>
+            <p><b>Dinsdag 07:12, ketel in storing</b>Buiten is het 2°C. Geen warm water, geen verwarming.</p>
+          </div>
+          <ol class="timeline">
+            <li class="done">
+              <span class="tl-dot">1</span>
+              <div><div class="tl-time">07:20</div><div class="tl-text">Eén telefoontje naar WarmFuture</div></div>
+            </li>
+            <li class="done">
+              <span class="tl-dot">2</span>
+              <div><div class="tl-time">Ochtend</div><div class="tl-text">Plan en materiaal liggen al klaar</div></div>
+            </li>
+            <li class="done">
+              <span class="tl-dot">3</span>
+              <div><div class="tl-time">Middag</div><div class="tl-text">Installatie op de voorbereide aansluitingen</div></div>
+            </li>
+            <li class="final">
+              <span class="tl-dot">✓</span>
+              <div><div class="tl-time">Binnen 24 uur</div><div class="tl-text">Weer warm, nu zonder gas</div></div>
+            </li>
+          </ol>
+          <div class="hero-card-foot">
+            <span class="temp">21°C</span>
+            <span>Geen noodaankoop van een nieuwe gasketel, geen weken in de kou.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEM ============ -->
+    <section class="problem">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Het probleem</div>
+          <h2>Iedereen weet dat gas eruit gaat. Bijna niemand is er klaar voor.</h2>
+          <p class="lead">De meeste gezinnen stappen pas over als hun ketel het begeeft, meestal midden in de winter. Dan beslis je onder druk, en dat kost geld en comfort.</p>
+        </div>
+        <div class="pain-grid">
+          <div class="pain reveal">
+            <div class="num">01</div>
+            <h3>Panne = paniek</h3>
+            <p>Een warmtepomp plaats je niet zomaar op een dag. Zonder voorbereiding zit je dagen tot weken zonder verwarming of warm water.</p>
+          </div>
+          <div class="pain reveal">
+            <div class="num">02</div>
+            <h3>Toch weer een gasketel</h3>
+            <p>Uit nood kiezen veel mensen opnieuw voor gas. Dan zit je weer vijftien jaar vast aan een energiebron die alleen maar duurder wordt.</p>
+          </div>
+          <div class="pain reveal">
+            <div class="num">03</div>
+            <h3>Door de bomen het bos niet meer zien</h3>
+            <p>Warmtepomp, hybride, isolatie, premies, vermogen, elektriciteit… Waar begin je? En wie geeft eerlijk advies, zonder je meteen iets te verkopen?</p>
+          </div>
+        </div>
+        <div class="problem-quote reveal">
+          “De vraag is niet óf je overstapt, maar of je dat op jouw moment doet of op het moment dat je ketel kiest.”
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="hoe">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Zo werkt het</div>
+          <h2>Wij regelen de overstap. Jij kiest het moment.</h2>
+          <p class="lead center">Drie stappen die je rust geven, vandaag al. Je hoeft je huidige installatie niet te vervangen zolang ze goed werkt.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#17554a" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#17554a" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="step-label">Stap 1</div>
+            <h3>Je persoonlijk transitieplan</h3>
+            <p>We bekijken je woning bij jou thuis en maken een helder plan op maat.</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Welk systeem past bij jouw woning</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Wat het kost en wat het oplevert</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Een realistische timing, zonder druk</li>
+            </ul>
+          </article>
+          <article class="step reveal">
+            <div class="step-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.8 1.8 0 1 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.3-.2-.2-2.3 2.6-2.6Z" stroke="#17554a" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="step-label">Stap 2</div>
+            <h3>Alles voorbereid</h3>
+            <p>We doen nu al het voorbereidende werk, zodat de echte overstap snel gaat.</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Aansluitingen en leidingen klaargezet</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Elektrische capaciteit nagekeken</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Toestel en plaats vooraf bepaald</li>
+            </ul>
+          </article>
+          <article class="step reveal">
+            <div class="step-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" stroke="#17554a" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.8 12 2.3 2.3 4.2-4.6" stroke="#17554a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="step-label">Stap 3</div>
+            <h3>Ondersteuning tot de overstap</h3>
+            <p>Je huidige ketel blijft gewoon draaien. Wij volgen hem op tot het moment daar is.</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Opvolging van je huidige installatie</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eén vast aanspreekpunt</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Overstappen wanneer jij wilt, of moet</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROMISE ============ -->
+    <section class="promise" id="belofte">
+      <div class="container">
+        <div class="promise-inner reveal">
+          <div class="big24" aria-hidden="true"><div><b>24u</b><small>van panne tot warm</small></div></div>
+          <div>
+            <div class="eyebrow" style="color:#f7a47d">Onze belofte</div>
+            <h2>Als je ketel stopt, ben je binnen 24 uur over.</h2>
+            <p>Omdat alles vooraf gepland en voorbereid is, kunnen we snel schakelen. Bij een panne, of gewoon wanneer jij beslist dat het tijd is.</p>
+          </div>
+          <a href="#contact" class="btn btn-primary">Ik wil klaar zijn</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPARISON ============ -->
+    <section>
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Het verschil</div>
+          <h2>Dezelfde panne, twee heel andere winters</h2>
+        </div>
+        <div class="compare">
+          <div class="compare-card bad reveal">
+            <h3>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f6dfd5"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7" stroke="#b5532a" stroke-width="2.2" stroke-linecap="round"/></svg>
+              Zonder voorbereiding
+            </h3>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Rondbellen naar installateurs, wachtlijsten van weken</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Dagen zonder verwarming of warm water</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Beslissen onder druk, zonder vergelijken</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="#b5532a" stroke-width="2.4" stroke-linecap="round"/></svg>Vaak toch weer een nieuwe gasketel</li>
+            </ul>
+          </div>
+          <div class="compare-card good reveal">
+            <h3>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e3f1ec"/><path d="m7.5 12.5 3 3 6-6.5" stroke="#1f6f60" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Met WarmFuture
+            </h3>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eén telefoontje, wij nemen het over</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Binnen 24 uur weer warm</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>De keuze is al gemaakt, rustig en doordacht</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Definitief van het gas af</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHO ============ -->
+    <section style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Voor wie</div>
+          <h2>Herken je jezelf?</h2>
+        </div>
+        <div class="who-grid">
+          <div class="who reveal">
+            <div class="emoji" aria-hidden="true">🔥</div>
+            <h3>Je ketel is 10+ jaar oud</h3>
+            <p>Hij doet het nog, maar je weet dat het einde nadert.</p>
+          </div>
+          <div class="who reveal">
+            <div class="emoji" aria-hidden="true">🤔</div>
+            <h3>Je wil weg van gas</h3>
+            <p>Maar je weet niet waar te beginnen of wat het kost.</p>
+          </div>
+          <div class="who reveal">
+            <div class="emoji" aria-hidden="true">🏡</div>
+            <h3>Je woont in een rijwoning</h3>
+            <p>Beperkte ruimte, oudere woning, typisch Gents. Daar hebben we oplossingen voor.</p>
+          </div>
+          <div class="who reveal">
+            <div class="emoji" aria-hidden="true">🧘</div>
+            <h3>Je wil gewoon rust</h3>
+            <p>Geen stress als het misloopt. Weten dat het geregeld is.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section id="faq" style="padding-top:0">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Veelgestelde vragen</div>
+          <h2>Goed om te weten</h2>
+        </div>
+        <div class="faq-wrap">
+          <details class="reveal">
+            <summary>Moet ik meteen overstappen?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Nee. Zolang je huidige installatie goed werkt, blijft ze gewoon draaien. Wij zorgen dat alles klaar staat, zodat je kunt overstappen wanneer jij dat wilt, of wanneer je ketel het begeeft.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>Hoe kunnen jullie binnen 24 uur overschakelen?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Omdat het meeste werk vooraf gebeurt. Het plan ligt klaar, het juiste systeem is gekozen en de aansluitingen zijn voorbereid. Op de dag zelf gaat het enkel nog om de installatie.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>Wat als mijn ketel morgen al stuk gaat?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Neem contact met ons op. Ook als je nog niet voorbereid bent, bekijken we samen wat de snelste goede oplossing is, zonder dat je overhaast een nieuwe gasketel moet kopen.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>Is mijn woning wel geschikt?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Dat is precies wat we in het transitieplan uitzoeken. Ook voor oudere of minder goed geïsoleerde woningen bestaan er oplossingen, soms in stappen. We zeggen je eerlijk wat wel en niet zinvol is.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>Wat kost het?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>Dat hangt af van je woning en je wensen. Laat je gegevens na, dan bespreken we het graag vrijblijvend met jou. In je transitieplan zie je precies wat elke stap kost en welke premies er mogelijk zijn.</p></div>
+          </details>
+          <details class="reveal">
+            <summary>In welke regio zijn jullie actief?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
+            <div class="answer"><p>We starten in Gent en de deelgemeenten. Woon je in de buurt? Laat zeker iets weten, we breiden uit op basis van de interesse.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="reveal">
+          <div class="eyebrow">Vrijblijvend info aanvragen</div>
+          <h2>Wil je weten hoe klaar jouw woning is?</h2>
+          <p class="lead">Laat je gegevens na. We nemen binnen twee werkdagen contact met je op voor een eerste, vrijblijvend gesprek.</p>
+          <ul class="contact-points">
+            <li>
+              <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 7v5l3 2" stroke="#17554a" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="#17554a" stroke-width="2"/></svg></span>
+              <div><b>Snel antwoord</b><span>Binnen twee werkdagen hoor je van ons.</span></div>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z" stroke="#17554a" stroke-width="2" stroke-linejoin="round"/></svg></span>
+              <div><b>Geen verplichtingen</b><span>Een gesprek verplicht je tot niets.</span></div>
+            </li>
+            <li>
+              <span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="5" y="10" width="14" height="10" rx="2" stroke="#17554a" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#17554a" stroke-width="2"/></svg></span>
+              <div><b>Je gegevens zijn veilig</b><span>We gebruiken ze enkel om je te contacteren.</span></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="card reveal" id="lead-form" name="info-aanvraag" method="POST" action="/" data-netlify="true" netlify-honeypot="bedrijf" novalidate>
+          <div id="form-body">
+            <input type="hidden" name="form-name" value="info-aanvraag" />
+            <input type="hidden" name="bron" id="f-source" />
+            <p class="hp"><label>Laat dit veld leeg <input name="bedrijf" tabindex="-1" autocomplete="off" /></label></p>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="f-name">Naam</label>
+                <input type="text" id="f-name" name="naam" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="f-postcode">Postcode</label>
+                <input type="text" id="f-postcode" name="postcode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="postal-code" placeholder="9000" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-email">E-mail</label>
+                <input type="email" id="f-email" name="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="f-phone">Telefoon <span class="opt">(optioneel)</span></label>
+                <input type="tel" id="f-phone" name="telefoon" autocomplete="tel" placeholder="04xx xx xx xx" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label id="lbl-situation">Wat beschrijft jouw situatie het best?</label>
+              <div class="choice-group" role="radiogroup" aria-labelledby="lbl-situation">
+                <label class="choice"><input type="radio" name="situatie" value="Ketel werkt, wil voorbereid zijn" checked /><span>Mijn ketel werkt, ik wil voorbereid zijn</span></label>
+                <label class="choice"><input type="radio" name="situatie" value="Ketel is oud of hapert" /><span>Mijn ketel is oud of hapert</span></label>
+                <label class="choice"><input type="radio" name="situatie" value="Ketel is stuk" /><span>Mijn ketel is nu stuk</span></label>
+                <label class="choice"><input type="radio" name="situatie" value="Gewoon info" /><span>Ik wil gewoon meer info</span></label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="f-home">Type woning <span class="opt">(optioneel)</span></label>
+                <select id="f-home" name="type_woning">
+                  <option value="">Kies…</option>
+                  <option>Rijwoning</option>
+                  <option>Halfopen bebouwing</option>
+                  <option>Open bebouwing</option>
+                  <option>Appartement</option>
+                  <option>Andere</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-age">Leeftijd ketel <span class="opt">(optioneel)</span></label>
+                <select id="f-age" name="leeftijd_ketel">
+                  <option value="">Kies…</option>
+                  <option>Minder dan 5 jaar</option>
+                  <option>5 tot 10 jaar</option>
+                  <option>10 tot 15 jaar</option>
+                  <option>Meer dan 15 jaar</option>
+                  <option>Weet ik niet</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-msg">Je vraag <span class="opt">(optioneel)</span></label>
+              <textarea id="f-msg" name="vraag" placeholder="Bijvoorbeeld: ik heb een rijwoning uit 1930 en wil weten of een warmtepomp mogelijk is."></textarea>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" name="toestemming" value="ja" required />
+              <span>Ik ga akkoord dat WarmFuture mijn gegevens gebruikt om contact met mij op te nemen over mijn aanvraag. Meer info in onze <a href="#" >privacyverklaring</a>.</span>
+            </label>
+
+            <div class="form-foot">
+              <button type="submit" class="btn btn-primary" id="f-submit">
+                Verstuur mijn aanvraag
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <small>Gratis en vrijblijvend.</small>
+            </div>
+            <div class="form-msg" id="f-error" role="alert"></div>
+          </div>
+
+          <div class="success" id="form-success" hidden>
+            <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7" stroke="#1f6f60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3 style="font-size:1.4rem">Bedankt, we hebben je aanvraag goed ontvangen!</h3>
+            <p style="color:var(--muted);margin:0">We nemen binnen twee werkdagen contact met je op.<br />Is je ketel nu stuk? Dan bellen we je zo snel mogelijk.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container foot-grid">
+      <a href="#top" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11.5 12 4l9 7.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 20c-2.6 0-4.3-1.8-4.3-4 0-2.6 2.6-3.6 3-6.5 2 1.2 5.6 3.6 5.6 6.5 0 2.2-1.7 4-4.3 4Z" fill="#f0703a"/></svg>
+        </span>
+        WarmFuture
+      </a>
+      <div class="foot-links">
+        <a href="#hoe">Hoe het werkt</a>
+        <a href="#faq">Vragen</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div>© <span id="year">2026</span> WarmFuture · Gent</div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------------------------------------------------------------
+    // FORM CONFIG
+    // Leave FORM_ENDPOINT empty when hosting on Netlify (Netlify Forms
+    // picks the form up automatically). To use another service, e.g.
+    // Formspree, paste its endpoint: "https://formspree.io/f/xxxxxxx".
+    // ---------------------------------------------------------------
+    const FORM_ENDPOINT = "";
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Sticky header border
+    const header = document.querySelector('header.site');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Reveal on scroll
+    const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 }) : null;
+    document.querySelectorAll('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+    // Record where the visitor came from (UTM / referrer) for interest testing
+    const params = new URLSearchParams(location.search);
+    const utm = ['utm_source','utm_medium','utm_campaign','utm_content'].map(k => params.get(k) ? `${k}=${params.get(k)}` : null).filter(Boolean).join('&');
+    document.getElementById('f-source').value = utm || document.referrer || 'direct';
+
+    // Form submission
+    const form = document.getElementById('lead-form');
+    const errBox = document.getElementById('f-error');
+    const submitBtn = document.getElementById('f-submit');
+
+    function showError(msg) { errBox.textContent = msg; errBox.className = 'form-msg error'; }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errBox.className = 'form-msg';
+
+      const name = form.naam.value.trim();
+      const email = form.email.value.trim();
+      const pc = form.postcode.value.trim();
+      if (!name) return showError('Vul je naam in.'), form.naam.focus();
+      if (!/^\S+@\S+\.\S+$/.test(email)) return showError('Vul een geldig e-mailadres in.'), form.email.focus();
+      if (!/^\d{4}$/.test(pc)) return showError('Vul een geldige Belgische postcode in (4 cijfers).'), form.postcode.focus();
+      if (!form.toestemming.checked) return showError('Geef toestemming zodat we je kunnen contacteren.');
+
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = .7;
+      const data = new FormData(form);
+
+      try {
+        if (location.protocol === 'file:') {
+          // Local preview: no backend, just show the confirmation.
+          console.info('Voorbeeldmodus, aanvraag niet verstuurd:', Object.fromEntries(data));
+        } else if (FORM_ENDPOINT) {
+          const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+          if (!r.ok) throw new Error(r.status);
+        } else {
+          const r = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(data).toString()
+          });
+          if (!r.ok) throw new Error(r.status);
+        }
+        document.getElementById('form-body').hidden = true;
+        document.getElementById('form-success').hidden = false;
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        showError('Er ging iets mis bij het versturen. Probeer het opnieuw, of stuur ons een e-mail.');
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = 1;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -62,8 +62,14 @@ jobs:
             --cache-control "public, max-age=300"
 
       - name: Clear the CloudFront cache
-        if: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        env:
+          DISTRIBUTION_ID: ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }}
         run: |
+          if [ -z "$DISTRIBUTION_ID" ]; then
+            echo "No CLOUDFRONT_DISTRIBUTION_ID secret set, skipping cache clear."
+            exit 0
+          fi
           aws cloudfront create-invalidation \
-            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
-            --paths "/*"
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*" \
+            --query 'Invalidation.Status' --output text

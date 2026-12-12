@@ -85,10 +85,11 @@ In GitHub:
 1. **Settings** → **Environments** → **New environment** `production`
    (Deployment branches: only `main`).
 2. In that `production` environment, under **Environment secrets**, add
-   `AWS_ROLE_ARN` with the value from `github_secrets`. As a secret it shows
-   as `***` in the public Actions logs, so your AWS account number stays hidden.
+   `AWS_ROLE_ARN` and `CLOUDFRONT_DISTRIBUTION_ID` with the values from
+   `github_secrets`. Secrets show as `***` in the public Actions logs, so your
+   AWS account number and distribution ID stay hidden.
 3. **Settings** → **Secrets and variables** → **Actions** → **Variables**:
-   add the three values from `github_variables`.
+   add the two values from `github_variables`.
 
 ### 5. First deploy
 

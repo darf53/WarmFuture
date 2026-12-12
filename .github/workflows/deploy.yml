@@ -1,0 +1,53 @@
+name: Deploy website to S3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # allows a manual run from the Actions tab
+
+permissions:
+  id-token: write # needed to log in to AWS with OIDC (no stored keys)
+  contents: read
+
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that EN and FR pages are up to date with the Dutch page
+        run: |
+          python3 tools/build_translations.py
+          git diff --exit-code -- en fr || {
+            echo "::error::en/ or fr/ is out of date. Run 'python3 tools/build_translations.py' and commit the result."
+            exit 1
+          }
+
+      - name: Collect the website files
+        run: |
+          mkdir -p _site
+          cp index.html styles.css main.js _site/
+          cp -r en fr _site/
+
+      - name: Log in to AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Upload to S3
+        run: |
+          aws s3 sync _site "s3://${{ vars.S3_BUCKET }}" --delete \
+            --cache-control "public, max-age=300"
+
+      - name: Clear the CloudFront cache
+        if: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/*"

@@ -73,12 +73,22 @@ generated `.terraform.lock.hcl` file afterwards.
 ### 4. Give the values to GitHub
 
 ```bash
+terraform output github_secrets
+```
+
+```bash
 terraform output github_variables
 ```
 
-In GitHub: **Settings** → **Environments** → **New environment** `production`
-(Deployment branches: only `main`). Then **Settings** → **Secrets and
-variables** → **Actions** → **Variables**: add the four values from the output.
+In GitHub:
+
+1. **Settings** → **Environments** → **New environment** `production`
+   (Deployment branches: only `main`).
+2. In that `production` environment, under **Environment secrets**, add
+   `AWS_ROLE_ARN` with the value from `github_secrets`. As a secret it shows
+   as `***` in the public Actions logs, so your AWS account number stays hidden.
+3. **Settings** → **Secrets and variables** → **Actions** → **Variables**:
+   add the three values from `github_variables`.
 
 ### 5. First deploy
 

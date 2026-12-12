@@ -35,10 +35,26 @@ jobs:
           cp -r en fr _site/
 
       - name: Log in to AWS
+        id: aws-login
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
+
+      # Troubleshooting: if AWS refuses the login, show which identity GitHub
+      # presented, so it can be compared with the role's trust policy.
+      # Only the identity claims are printed, never the token itself.
+      - name: Show the identity GitHub presented to AWS
+        if: failure() && steps.aws-login.outcome == 'failure'
+        run: |
+          curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | python3 -c '
+          import base64, json, sys
+          payload = json.load(sys.stdin)["value"].split(".")[1]
+          claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+          for key in ("sub", "aud", "iss", "repository", "ref", "environment", "event_name"):
+              print(f"{key:12} {claims.get(key)}")
+          '
 
       - name: Upload to S3
         run: |

@@ -327,11 +327,18 @@
     .bullets b { display: block; }
     .bullets span { color: var(--muted); font-size: .96rem; }
 
-    /* Credit band */
-    .credit { display: flex; gap: 20px; align-items: center; background: var(--warm-100); border-radius: 18px; padding: 22px 26px; margin-top: 28px; }
-    .credit .ic { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--warm-500); display: grid; place-items: center; }
-    .credit p { margin: 0; color: #6b2c0f; }
-    .credit b { color: #4f1f08; }
+
+    /* Team */
+    .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    @media (max-width: 960px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .team-grid { grid-template-columns: 1fr 1fr; } }
+    .member { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 20px; text-align: center; }
+    .avatar { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; font-weight: 800; font-size: 1.3rem; color: #fff; background: var(--green-700); }
+    .member:nth-child(even) .avatar { background: var(--warm-500); }
+    .member h3 { font-size: 1.02rem; margin-bottom: 4px; }
+    .member p { color: var(--muted); font-size: .88rem; margin: 0; }
+    .team-note { margin-top: 28px; padding: 22px 26px; border-radius: 18px; background: var(--green-50); border: 1px solid var(--green-100); color: var(--green-800); }
+    .team-note p { margin: 0; }
 </style>
 </head>
 <body>
@@ -348,6 +355,7 @@
       <nav class="nav-links" aria-label="Hoofdmenu">
         <a href="#hoe">Hoe het werkt</a>
         <a href="#rekening">De open rekening</a>
+        <a href="#team">Over ons</a>
         <a href="#faq">Vragen</a>
         <a href="#contact" class="btn btn-primary">Vraag info aan</a>
       </nav>
@@ -508,10 +516,6 @@
             </ul>
           </article>
         </div>
-        <div class="credit reveal">
-          <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="8" width="18" height="13" rx="2" stroke="#fff" stroke-width="2"/><path d="M12 8v13M3 12h18M12 8c-1.5-3-5-3.5-5-1.2C7 8 9.5 8 12 8Zm0 0c1.5-3 5-3.5 5-1.2C17 8 14.5 8 12 8Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
-          <p><b>Overstapkrediet:</b> wat je bij ons betaalt voor onderhoud, bouw je op als korting op je toekomstige overstap. Hoe langer je klant bent, hoe goedkoper je overstapt.</p>
-        </div>
       </div>
     </section>
 
@@ -633,6 +637,27 @@
       </div>
     </section>
 
+    <!-- ============ TEAM ============ -->
+    <section id="team" style="padding-top:0">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Wie zijn we</div>
+          <h2>Vijf oprichters met één doel: niemand blijft achter</h2>
+          <p class="lead">We bundelen ervaring in engineering, technologie, operations, klimaat en regelgeving, en commercialisatie. We voeren de werken niet zelf uit: erkende partners doen het onderhoud en de installatie. Wij bewaken je plan, de volgorde, de rekening en de opvolging.</p>
+        </div>
+        <div class="team-grid">
+          <div class="member reveal"><div class="avatar" aria-hidden="true">J</div><h3>Joke</h3><p>Medeoprichter</p></div>
+          <div class="member reveal"><div class="avatar" aria-hidden="true">A</div><h3>Aurore</h3><p>Medeoprichter</p></div>
+          <div class="member reveal"><div class="avatar" aria-hidden="true">H</div><h3>Hans</h3><p>Medeoprichter</p></div>
+          <div class="member reveal"><div class="avatar" aria-hidden="true">J</div><h3>Jef</h3><p>Medeoprichter</p></div>
+          <div class="member reveal"><div class="avatar" aria-hidden="true">N</div><h3>Nataliya</h3><p>Medeoprichter</p></div>
+        </div>
+        <div class="team-note reveal">
+          <p><b>Waarom we dit doen:</b> één van ons zag zijn eigen overstapmoment voorbijgaan toen zijn ketel stopte, en zit nu weer een ketelleven lang aan gas vast. Dat willen we anderen besparen. Wie nog niet klaar is, steunen we tot het wel zover is.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FAQ ============ -->
     <section id="faq" style="padding-top:0">
       <div class="container">
@@ -663,7 +688,7 @@
           </details>
           <details class="reveal">
             <summary>Wat kost het?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>
-            <div class="answer"><p>Je ketelonderhoud moet sowieso gebeuren; bij ons krijg je er een energie-audit en een overstapplan bij. Wat je betaalt voor onderhoud, bouw je op als overstapkrediet. Laat je gegevens na, dan bespreken we de formules vrijblijvend met jou.</p></div>
+            <div class="answer"><p>Je ketelonderhoud moet sowieso gebeuren. Bij ons krijg je er bij elk bezoek een energie-audit en een overstapplan bovenop. Laat je gegevens na, dan bespreken we vrijblijvend wat dat voor jouw woning betekent.</p></div>
           </details>
           <details class="reveal">
             <summary>In welke regio zijn jullie actief?<span class="plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="#17554a" stroke-width="3" stroke-linecap="round"/></svg></span></summary>

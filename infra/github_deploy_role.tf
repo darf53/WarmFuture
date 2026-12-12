@@ -12,6 +12,8 @@ data "aws_iam_openid_connect_provider" "github" {
 }
 
 locals {
+  github_owner             = split("/", var.github_repository)[0]
+  github_repo_name         = split("/", var.github_repository)[1]
   github_oidc_provider_arn = var.create_github_oidc_provider ? aws_iam_openid_connect_provider.github[0].arn : data.aws_iam_openid_connect_provider.github[0].arn
 }
 
@@ -31,10 +33,16 @@ data "aws_iam_policy_document" "github_trust" {
       values   = ["sts.amazonaws.com"]
     }
 
+    # GitHub sends the subject either with names only, or with the numeric
+    # owner and repository IDs added (repo:owner@ID/name@ID:...). This
+    # repository uses the ID format; the IDs also stay valid after a rename.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:environment:${var.github_environment}"]
+      values = [
+        "repo:${local.github_owner}@${var.github_owner_id}/${local.github_repo_name}@${var.github_repository_id}:environment:${var.github_environment}",
+        "repo:${var.github_repository}:environment:${var.github_environment}",
+      ]
     }
   }
 }

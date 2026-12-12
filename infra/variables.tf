@@ -22,6 +22,18 @@ variable "github_repository" {
   default     = "darf53/WarmFuture"
 }
 
+variable "github_owner_id" {
+  description = "Numeric ID of the GitHub account that owns the repository (gh api repos/OWNER/REPO --jq .owner.id)."
+  type        = number
+  default     = 4048398
+}
+
+variable "github_repository_id" {
+  description = "Numeric ID of the GitHub repository (gh api repos/OWNER/REPO --jq .id)."
+  type        = number
+  default     = 1493777395
+}
+
 variable "github_environment" {
   description = "GitHub Actions environment the deploy job runs in."
   type        = string

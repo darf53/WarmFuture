@@ -1,0 +1,8 @@
+# Terraform local files (state lives in S3; commit infra/.terraform.lock.hcl)
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfplan
+infra/tfplan
+# Deploy build folder
+_site/

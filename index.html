@@ -721,11 +721,12 @@
           </ul>
         </div>
 
-        <form class="card reveal" id="lead-form" name="info-aanvraag" method="POST" action="/" data-netlify="true" netlify-honeypot="bedrijf" novalidate>
+        <form class="card reveal" id="lead-form" name="info-aanvraag" method="POST" action="https://api.web3forms.com/submit" novalidate>
           <div id="form-body">
-            <input type="hidden" name="form-name" value="info-aanvraag" />
+            <input type="hidden" name="subject" value="Nieuwe info-aanvraag via de Warm Future website" />
+            <input type="hidden" name="from_name" value="Warm Future website" />
             <input type="hidden" name="bron" id="f-source" />
-            <p class="hp"><label>Laat dit veld leeg <input name="bedrijf" tabindex="-1" autocomplete="off" /></label></p>
+            <p class="hp"><label>Laat dit veld leeg <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></p>
 
             <div class="form-row">
               <div class="field">
@@ -845,12 +846,12 @@
 
   <script>
     // ---------------------------------------------------------------
-    // FORM CONFIG
-    // Leave FORM_ENDPOINT empty when hosting on Netlify (Netlify Forms
-    // picks the form up automatically). To use another service, e.g.
-    // Formspree, paste its endpoint: "https://formspree.io/f/xxxxxxx".
+    // FORM CONFIG: Web3Forms (https://web3forms.com)
+    // Paste the access key you received by email between the quotes.
+    // Submissions are emailed to the address you registered the key with.
+    // The key is meant to be public; it can only send to that address.
     // ---------------------------------------------------------------
-    const FORM_ENDPOINT = "";
+    const WEB3FORMS_ACCESS_KEY = "";
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -894,25 +895,24 @@
       const data = new FormData(form);
 
       try {
-        if (location.protocol === 'file:') {
-          // Local preview: no backend, just show the confirmation.
+        if (!WEB3FORMS_ACCESS_KEY) {
+          if (location.protocol !== 'file:') throw new Error('Web3Forms access key ontbreekt');
+          // Local preview without a key: nothing is sent, just show the confirmation.
           console.info('Voorbeeldmodus, aanvraag niet verstuurd:', Object.fromEntries(data));
-        } else if (FORM_ENDPOINT) {
-          const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
-          if (!r.ok) throw new Error(r.status);
         } else {
-          const r = await fetch('/', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams(data).toString()
+          data.append('access_key', WEB3FORMS_ACCESS_KEY);
+          const r = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST', body: data, headers: { 'Accept': 'application/json' }
           });
-          if (!r.ok) throw new Error(r.status);
+          const json = await r.json().catch(() => ({}));
+          if (!r.ok || !json.success) throw new Error(json.message || r.status);
         }
         document.getElementById('form-body').hidden = true;
         document.getElementById('form-success').hidden = false;
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
-        showError('Er ging iets mis bij het versturen. Probeer het opnieuw, of stuur ons een e-mail.');
+        console.error('Formulier niet verstuurd:', err);
+        showError('Er ging iets mis bij het versturen. Probeer het later opnieuw.');
         submitBtn.disabled = false;
         submitBtn.style.opacity = 1;
       }
